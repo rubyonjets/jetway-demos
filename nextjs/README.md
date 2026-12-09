@@ -4,6 +4,8 @@ This App Router demo serves a server-rendered page, a JSON route handler, and
 a static asset. Jetway builds the image with Heroku's Node.js buildpack using
 the app's `package.json` scripts.
 
+[Jetway project site](https://jetway.run/)
+
 ## Run the Jetway image locally
 
 From this directory, build the image and start it:
