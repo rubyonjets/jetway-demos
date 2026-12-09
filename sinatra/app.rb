@@ -3,6 +3,6 @@ require "sinatra/base"
 class DemoApp < Sinatra::Base
   get "/" do
     content_type :text
-    "Hello from Sinatra!"
+    "Hello from Sinatra on Jetway!"
   end
 end
