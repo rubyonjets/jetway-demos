@@ -1,0 +1,3 @@
+runtime: ecs
+web:
+  health_path: /api/health
