@@ -23,23 +23,9 @@ Set the following values in the ignored `jetway/env/dev.env` file.
 
 Use single quotes around literal values.
 
-### TLS and CA certificates
-
-Use the TLS options from your database provider in `DATABASE_URL`. For
-Amazon RDS in a commercial AWS Region, add these options to the URL to
-verify the server hostname with the bundled AWS CA certificates.
-
-    ?sslmode=verify-full&sslrootcert=config/certs/rds-global-bundle.pem
-
-Use `&` to append options to an existing query string. Replace any existing
-`sslmode` or `sslrootcert` value for this RDS setup. Run the local migration from the demo directory so the relative certificate
-path works locally and in the built image. For a provider that supplies
-its own CA, place that certificate under `config/certs/` and reference its
-path with `sslrootcert`. For a provider that uses a CA trusted by the
-system, a libpq client with system trust support can use
-`sslmode=verify-full&sslrootcert=system`.
-[AWS RDS certificate bundles](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) ·
-[PostgreSQL connection options](https://www.postgresql.org/docs/18/libpq-connect.html)
+For a quick RDS demo, add `sslmode=require` if your URL has no TLS mode.
+This requires an encrypted connection. To verify the server hostname, see
+[Verify the database server](#verify-the-database-server).
 
 ## Migrate and deploy
 
@@ -80,6 +66,22 @@ consumes the job.
       printf 'Authorization: Bearer %s\n' "$DEMO_TOKEN" |
         curl -fsS -H @- "${demo_url%/}/runs/$run_id"
     )
+
+## Verify the database server
+
+For Amazon RDS in a commercial AWS Region, use the bundled CA certificates
+and `verify-full` to check the server hostname.
+
+    ?sslmode=verify-full&sslrootcert=config/certs/rds-global-bundle.pem
+
+Use `&` to append options to an existing query string and replace any
+existing `sslmode` or `sslrootcert` value. Run migrations from the demo
+directory so the relative certificate path works locally and in the image.
+For another provider, use its CA and pass the path with `sslrootcert`, or
+use `sslrootcert=system` if its CA is trusted by the system and your
+PostgreSQL client supports it.
+[AWS RDS certificate bundles](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) ·
+[PostgreSQL connection options](https://www.postgresql.org/docs/18/libpq-connect.html)
 
 ## What You Get
 
