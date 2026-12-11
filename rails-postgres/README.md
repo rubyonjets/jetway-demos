@@ -67,6 +67,36 @@ consumes the job.
         curl -fsS -H @- "${demo_url%/}/runs/$run_id"
     )
 
+## Send a completion email
+
+To try Action Mailer on the worker, add these settings to the same ignored
+`jetway/env/dev.env` file. Use your existing SMTP relay and an inbox you
+control. The base demo runs with `DEMO_EMAIL_TO` unset.
+
+| Variable | Value |
+| --- | --- |
+| `DEMO_EMAIL_TO` | The inbox that should receive completion messages |
+| `SMTP_FROM` | A sender address authorized by your relay |
+| `SMTP_ADDRESS` | Your relay's SMTP hostname |
+| `SMTP_PORT` | `587` for STARTTLS, or `465` for implicit TLS |
+| `SMTP_USERNAME` | Your relay's SMTP username |
+| `SMTP_PASSWORD` | Your relay's SMTP password |
+
+With a migrated local development database, run the same job from source.
+
+    (
+      set -a
+      . ./jetway/env/dev.env
+      set +a
+      DATABASE_URL= RAILS_ENV=development bin/rails runner \
+        'ProcessDemoRunJob.perform_now(DemoRun.create!.id)'
+    )
+
+For AWS, rerun `JETWAY_ENV=dev jetway deploy` and queue another run. The same
+worker sends the email and marks the record `processed` after the relay
+accepts it. Check the recipient inbox for the message with the run ID.
+[Rails SMTP configuration](https://guides.rubyonrails.org/action_mailer_basics.html#action-mailer-configuration-for-gmail)
+
 ## Verify the database server
 
 For Amazon RDS in a commercial AWS Region, use the bundled CA certificates
