@@ -9,7 +9,7 @@ The web app and worker use the same buildpack image.
     jetway template:render
 
 Open `.jetway/templates/parent.yml` for the deployment stack and
-`.jetway/templates/web.yml` for the web Lambda, private worker Lambda, SQS
+`.jetway/templates/app.yml` for the web Lambda, private worker Lambda, SQS
 queue, dead-letter queue, and event source mapping.
 `.jetway/templates/parent-bootstrap.yml` contains the initial artifact
 bucket and image repository.

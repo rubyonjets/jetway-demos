@@ -64,6 +64,6 @@ Rails compatibility tests. The worker endpoint stays the same either way.
     jetway template:render
     jetway build
 
-Review `.jetway/templates/web.yml` locally.
+Review `.jetway/templates/app.yml` locally.
 Follow the [deployment and job check](../rails-worker/README.md#deploy-and-queue-a-job)
 from **this directory**. The default stack is `rails-worker-railtie-dev`.
