@@ -1,0 +1,69 @@
+# Rails worker with an optional Railtie
+
+Compare this app with [rails-worker](../rails-worker). Both use
+`aws-activejob-sqs` for `perform_later`. They run the same job with the same
+CloudFormation resources. The difference is who writes the receiving code.
+
+| App setup | Plain Rails | With the Railtie |
+| --- | --- | --- |
+| Queue adapter | `:sqs` | `:sqs` |
+| Worker route | Conditional route in the app | Mounted by the Railtie |
+| SQS event parsing | Controller method | Rack endpoint in the local gem |
+| Allowed jobs | Controller checks the class name | App lists job names in configuration |
+
+## What the app adds
+
+[Gemfile](Gemfile) includes the unpublished helper by path so the buildpack
+can bundle the entire demo from this directory.
+
+```ruby
+gem "aws-activejob-sqs", "~> 1.2"
+gem "jetway-rails", path: "gems/jetway-rails"
+```
+
+[config/application.rb](config/application.rb) loads the helper and lists
+the jobs the worker may run. Jetway supplies the queue URL on deployment.
+
+```ruby
+config.jetway.worker_jobs = %w[LogMessageJob]
+
+if ENV["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"].present?
+  require "aws-activejob-sqs"
+  config.active_job.queue_adapter = :sqs
+end
+```
+
+The [Railtie](gems/jetway-rails/lib/jetway-rails.rb) registers
+`POST /_jetway/jobs` only when `JETWAY_WORKER=true`. The web Lambda has no
+such route. The [endpoint](gems/jetway-rails/lib/jetway/worker_endpoint.rb)
+accepts one SQS record, checks its job name before Rails resolves it, then
+calls `ActiveJob::Base.execute`. It returns 204 on success and 422 for an
+invalid event or unlisted job. An unhandled job error produces a 500. The
+Lambda Web Adapter treats these errors as failed invocations so SQS can
+redeliver the message. Jobs must tolerate duplicate delivery.
+
+## What a custom adapter would change
+
+[examples/jets_job_adapter.rb](examples/jets_job_adapter.rb) shows a small
+Jets 6–style sender. The demo leaves it unloaded. To try it locally, replace
+the two lines inside the queue URL condition in config/application.rb.
+
+```ruby
+require_relative "../examples/jets_job_adapter"
+config.active_job.queue_adapter = :jets_job
+```
+
+The sample supports one standard queue and delays up to 15 minutes. It uses
+the SQS SDK installed with the AWS gem. A standalone adapter would need its
+own SDK dependency, queue mapping, FIFO rules, bulk enqueue behavior and
+Rails compatibility tests. The worker endpoint stays the same either way.
+
+## Try the demo
+
+    bundle install
+    jetway template:render
+    jetway build
+
+Review `.jetway/templates/web.yml` locally.
+Follow the [deployment and job check](../rails-worker/README.md#deploy-and-queue-a-job)
+from **this directory**. The default stack is `rails-worker-railtie-dev`.

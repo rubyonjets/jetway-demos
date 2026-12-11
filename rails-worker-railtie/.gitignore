@@ -1,0 +1,5 @@
+/.jetway/
+/.bundle/
+/.env*
+/log/
+/tmp/
