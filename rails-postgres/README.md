@@ -95,6 +95,7 @@ With a migrated local development database, run the same job from source.
 For AWS, rerun `JETWAY_ENV=dev jetway deploy` and queue another run. The same
 worker sends the email and marks the record `processed` after the relay
 accepts it. Check the recipient inbox for the message with the run ID.
+To turn completion email off, comment out `DEMO_EMAIL_TO` and deploy again.
 [Rails SMTP configuration](https://guides.rubyonrails.org/action_mailer_basics.html#action-mailer-configuration-for-gmail)
 
 ## Verify the database server
