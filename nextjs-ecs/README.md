@@ -1,11 +1,14 @@
-# Next.js on ECS with Jetway
+# Next.js on ECS with the Jetway preview
 
 Deploy this Next.js App Router demo to Amazon ECS on Fargate. The app serves
 a rendered page, a JSON health endpoint, and a static file. Jetway builds
 the image using the Node.js buildpack.
 
-[Jetway ECS quickstart](https://jetway.run/docs/ecs) ·
+[Archived ECS quickstart](https://github.com/rubyonjets/jetway-portal/blob/2f77ab605c3b74c2525a26511cd0bdf2e0f233a4/app/views/pages/ecs_quickstart.html.erb) ·
 [Lambda example](../nextjs)
+
+This example requires the ECS-capable Jetway preview. Current Jetway builds
+deploy to Lambda. The ECS workflow is the starting point for Jetcrew.
 
 ## Deploy to ECS
 
