@@ -13,25 +13,31 @@ Open `.jetway/templates/parent.yml` for the deployment stack and
 queue, dead-letter queue, and event source mapping.
 `.jetway/templates/parent-bootstrap.yml` contains the initial artifact
 bucket and image repository.
-Pass `--env-file` to `template:render` to include the environment parameter
-definitions in the review. The rendered files contain their names only.
+`template:render` reads the same dotenv files as `deploy`. When you add
+runtime settings, the templates show variable names and parameter references.
 
 ## Deploy and queue a job
 
-Use a Jetway CLI build that supports `worker.enabled`. Select your AWS
-profile and region, start Docker, and run these commands from this directory.
-The temporary file supplies the same environment to the web app and worker.
+Select your AWS profile and region, start Docker, and run these commands
+from this directory. The private dotenv file supplies the same settings to
+the web app and worker. If `jetway/env/dev.env` already exists, keep its
+settings and add any missing variables there.
 
-    demo_env=$(mktemp)
-    ruby -rjson -rsecurerandom -e 'puts({SECRET_KEY_BASE: SecureRandom.hex(64), DEMO_TOKEN: SecureRandom.hex(32)}.to_json)' > "$demo_env"
+    export JETWAY_ENV=dev
+    install -d -m 700 jetway/env
+    (
+      umask 077
+      set -C
+      ruby -rsecurerandom -e 'puts "SECRET_KEY_BASE=#{SecureRandom.hex(64)}", "DEMO_TOKEN=#{SecureRandom.hex(32)}"' > jetway/env/dev.env
+    )
     jetway info
-    jetway deploy --env-file "$demo_env"
+    jetway deploy
 
-Set `demo_url` to the HTTPS URL printed by Jetway. The authorization header
-is read from the temporary file without printing the token.
+Set `demo_url` to the HTTPS URL printed by Jetway. Pipe the authorization
+header directly from the dotenv file to curl.
 
     demo_url=https://your-function-url.lambda-url.us-west-2.on.aws
-    ruby -rjson -e 'puts "Authorization: Bearer #{JSON.parse(File.read(ARGV[0])).fetch("DEMO_TOKEN")}"' "$demo_env" |
+    ruby -lne 'key, value = $_.split("=", 2); puts "Authorization: Bearer #{value}" if key == "DEMO_TOKEN"' jetway/env/dev.env |
       curl -fsS -H @- -H 'Content-Type: application/json' --data '{"message":"Hello from the queue"}' "${demo_url%/}/jobs"
 
 Find the returned job ID in the worker logs.
@@ -42,4 +48,3 @@ After you see the job complete, stop following the logs and delete the test
 stack. The deployment owns both queues, including any messages left in them.
 
     jetway delete
-    unlink "$demo_env"

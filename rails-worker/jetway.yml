@@ -1,4 +1,4 @@
-name: rails-worker-demo
+name: rails-worker
 runtime: lambda
 worker:
   enabled: true
