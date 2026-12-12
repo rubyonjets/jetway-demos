@@ -1,55 +1,68 @@
-# Django SQS worker demo
+# Django worker demo
 
 <a href="https://jetway.run/">
   <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
-Deploy one Django image to two AWS Lambda functions. The web function uses
-Django's Tasks API and `django-tasks-sqs` to queue a task. The worker runs the
-one task Lambda delivers. Jetway builds the image with Buildpacks.
+Send a demo job directly to SQS. The private worker Lambda runs the job
+and logs its ID. The sender uses Django’s Tasks API and the `django-tasks-sqs` backend.
 
 [Django worker guide](https://jetway.run/docs/workers/django)
 
-## Deploy and queue a task
+## Deploy and queue a job
 
-Start Docker and select your development AWS profile and region. Create a
-private demo token and Django key. If the file exists, keep its settings and
-make sure it contains both variables.
+Select your AWS profile and region, start Docker, and run from this directory.
 
-    export JETWAY_ENV=dev
+Set `DJANGO_SECRET_KEY` in `jetway/env/dev.env` before deploying. Keep any
+existing settings. To create a new file, run these commands.
+
     install -d -m 700 jetway/env
     (
       umask 077
       set -C
-      {
-        openssl rand -hex 32 | sed 's/^/DEMO_TOKEN=/'
-        openssl rand -hex 32 | sed 's/^/DJANGO_SECRET_KEY=/'
-      } > jetway/env/dev.env
+      python -c 'from secrets import token_hex; print(f"DJANGO_SECRET_KEY={token_hex(32)}")' > jetway/env/dev.env
     )
-    jetway info
+
+    export JETWAY_ENV=dev
     jetway deploy
-    jetway function:list
 
-Set `demo_url` to the Function URL printed by Jetway and send a task.
+Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in
+your shell and run the sender using the same AWS profile and region.
 
-    demo_url=https://your-function-url.lambda-url.us-west-2.on.aws
-    sed -n 's/^DEMO_TOKEN=/Authorization: Bearer /p' jetway/env/dev.env |
-      curl -fsS -H @- -H 'Content-Type: application/json' \
-        --data '{"message":"Hello from Django"}' "${demo_url%/}/api/jobs"
+    export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
+    python -m venv "$HOME/.venvs/jetway-django-worker"
+    . "$HOME/.venvs/jetway-django-worker/bin/activate"
+    python -m pip install -r requirements.txt
+    python enqueue.py "Hello from SQS"
 
-The API responds with HTTP 202 and the Django task ID. Find it on a
-`job.processed` line in the worker logs.
+The sender prints the job ID after SQS accepts the message. Look for
+`Worker completed job <job_id>` in the worker logs.
 
     jetway logs --worker --follow
 
-Send another task with `"retryOnce": true` to see HTTP 503 on the first attempt.
-After the 90-second SQS visibility timeout, the worker logs `job.processed`
-with the same task ID on attempt two.
+## Send from the SQS console
 
-The worker route runs the delivered task through Django's task API. Lambda
-acknowledges successful invocations, and SQS handles redelivery. The route
-is mounted only on the worker.
+Copy the [example job body](https://jetway.run/docs/workers/django#job-payload).
+Open the queue identified by `WorkerQueueUrl`, choose **Send and receive
+messages**, and paste the JSON into **Message body**. The worker logs the ID
+from the body.
 
-Stop following the logs and run `jetway delete` with the same AWS profile,
-region, and environment to remove the demo and its queues.
+## Test from the Lambda console
+
+To test the worker directly, save the example job body as `demo-job.json`
+and wrap it in a sample SQS event.
+
+    jq -n --rawfile body demo-job.json '{Records: [{eventSource: "aws:sqs", messageId: "demo-message", attributes: {ApproximateReceiveCount: "1"}, body: $body}]}'
+
+Paste the output into the worker function’s **Test** tab. The Lambda Web
+Adapter sends the event to `POST /jetway/jobs` inside the worker. Check
+the worker log for the job ID. To exercise SQS delivery, use the sender
+above.
+
+## Delete the demo
+
+Stop following the logs and delete the test stack with the same AWS
+profile, region, and environment.
+
+    jetway delete

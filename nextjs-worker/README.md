@@ -1,66 +1,56 @@
-# Next.js SQS worker demo
+# Next.js worker demo
 
 <a href="https://jetway.run/">
   <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
-Deploy one Next.js App Router image to two AWS Lambda functions. The web
-function sends a message to SQS and returns a job ID. The worker function logs
-the message with that same ID.
+Send a demo job directly to SQS. The private worker Lambda runs the job
+and logs its ID. The sender uses the AWS SDK for JavaScript.
 
 [Next.js worker guide](https://jetway.run/docs/workers/nextjs)
 
 ## Deploy and queue a job
 
-Start Docker and select your development AWS profile and region. From this
-directory, create the demo's private token and deploy. If the file already
-exists, keep its settings and make sure it contains a `DEMO_TOKEN`.
+Select your AWS profile and region, start Docker, and run from this directory.
 
     export JETWAY_ENV=dev
-    install -d -m 700 jetway/env
-    (
-      umask 077
-      set -C
-      openssl rand -hex 32 | sed 's/^/DEMO_TOKEN=/' > jetway/env/dev.env
-    )
-    jetway info
     jetway deploy
-    jetway function:list
 
-Set `demo_url` to the Function URL printed by Jetway. The command pipes the
-authorization header directly to curl.
+Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in
+your shell and run the sender using the same AWS profile and region.
 
-    demo_url=https://your-function-url.lambda-url.us-west-2.on.aws
-    sed -n 's/^DEMO_TOKEN=/Authorization: Bearer /p' jetway/env/dev.env |
-      curl -fsS -H @- -H 'Content-Type: application/json' \
-        --data '{"message":"Hello from Next.js"}' "${demo_url%/}/api/jobs"
+    export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
+    npm ci
+    node enqueue.mjs "Hello from SQS"
 
-The API returns HTTP 202 and a `jobId`. Find that ID on a `job.processed`
-line in the worker logs.
+The sender prints the job ID after SQS accepts the message. Look for
+`Worker completed job <job_id>` in the worker logs.
 
     jetway logs --worker --follow
 
-## Watch SQS retry
+## Send from the SQS console
 
-Submit another message with `"retryOnce": true`.
+Copy the [example job body](https://jetway.run/docs/workers/nextjs#job-payload).
+Open the queue identified by `WorkerQueueUrl`, choose **Send and receive
+messages**, and paste the JSON into **Message body**. The worker logs the ID
+from the body.
 
-    sed -n 's/^DEMO_TOKEN=/Authorization: Bearer /p' jetway/env/dev.env |
-      curl -fsS -H @- -H 'Content-Type: application/json' \
-        --data '{"message":"Retry this job","retryOnce":true}' "${demo_url%/}/api/jobs"
+## Test from the Lambda console
 
-The worker returns HTTP 503 on the first delivery. After the three-minute SQS
-visibility timeout, look for `job.retry` followed by `job.processed` with the
-same ID and an incremented attempt count.
+To test the worker directly, save the example job body as `demo-job.json`
+and wrap it in a sample SQS event.
 
-## How it works
+    jq -n --rawfile body demo-job.json '{Records: [{eventSource: "aws:sqs", messageId: "demo-message", attributes: {ApproximateReceiveCount: "1"}, body: $body}]}'
 
-- `app/api/jobs/route.js` sends the message with the AWS SDK, using the
-  queue URL Jetway sets in `AWS_ACTIVE_JOB_SQS_DEFAULT_URL`.
-- `app/%5Fjetway/jobs/route.js` receives the SQS event through the Lambda Web
-  Adapter at `/_jetway/jobs`. The encoded folder name makes the leading
-  underscore routable in Next.js. The handler requires `JETWAY_WORKER=true`,
-  which Jetway sets on the worker Lambda.
+Paste the output into the worker function’s **Test** tab. The Lambda Web
+Adapter sends the event to `POST /jetway/jobs` inside the worker. Check
+the worker log for the job ID. To exercise SQS delivery, use the sender
+above.
 
-Stop following the logs and run `jetway delete` with the same AWS profile,
-region, and environment to remove the demo and its queues.
+## Delete the demo
+
+Stop following the logs and delete the test stack with the same AWS
+profile, region, and environment.
+
+    jetway delete

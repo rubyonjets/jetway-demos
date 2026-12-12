@@ -1,5 +1,6 @@
 name: django-worker
 worker:
   enabled: true
-  timeout: 15
+  path: /jetway/jobs
+  timeout: 30
   max_concurrency: 2
