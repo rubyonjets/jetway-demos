@@ -42,7 +42,7 @@ header directly from the dotenv file to curl.
 
 Find the returned job ID in the worker logs.
 
-    jetway logs --service worker --follow
+    jetway logs --worker --follow
 
 After you see the job complete, stop following the logs and delete the test
 stack. Deleting the stack removes both queues and any messages left in them.
