@@ -85,7 +85,7 @@ the queue. For an end-to-end check, send a message through SQS.
 }
 ```
 
-The Web Adapter forwards the event to `POST /jetway/job` inside the worker.
+The Web Adapter forwards the event to `POST /jetway/jobs` inside the worker.
 `Jetway::JobsController#create` calls `ActiveJob::Base.execute` with the
 parsed job body. The job logs `Hello from Lambda Test` and the handler returns
 HTTP 204.

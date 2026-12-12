@@ -15,7 +15,7 @@ The difference is who writes the receiving code.
 | App setup | Plain Rails | With the Railtie |
 | --- | --- | --- |
 | Queue adapter | `:sqs` | `:sqs` |
-| Worker route | `/jetway/job`, configured in the app | `/_jetway/jobs`, mounted by the Railtie |
+| Worker route | `/jetway/jobs`, configured in the app | `/_jetway/jobs`, mounted by the Railtie |
 | SQS event parsing | Controller method | Rack endpoint in the local gem |
 | Allowed jobs | Controller checks the class name | App lists job names in configuration |
 
