@@ -9,6 +9,8 @@ Deploy one FastAPI image to two AWS Lambda functions. The web function sends
 a job to SQS with Boto3. The worker validates the SQS event and job with
 Pydantic, then logs its job ID. Jetway builds the image with Buildpacks.
 
+[FastAPI worker guide](https://jetway.run/docs/workers/fastapi)
+
 ## Deploy and queue a job
 
 Start Docker and select your development AWS profile and region. Create a

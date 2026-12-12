@@ -9,6 +9,8 @@ Send a message to the web app. It enqueues an Active Job on SQS and returns
 a job ID. A separate AWS Lambda function reads the message and logs that same
 ID. The web app and worker use the same buildpack image.
 
+[Rails worker guide](https://jetway.run/docs/workers/rails)
+
 ## Review the AWS resources
 
     jetway template:render

@@ -10,6 +10,8 @@ Compare two ways to run a Rails worker on AWS Lambda. This app and
 `perform_later`. They run the same job with the same CloudFormation resources.
 The difference is who writes the receiving code.
 
+[Rails worker guide](https://jetway.run/docs/workers/rails#railtie)
+
 | App setup | Plain Rails | With the Railtie |
 | --- | --- | --- |
 | Queue adapter | `:sqs` | `:sqs` |

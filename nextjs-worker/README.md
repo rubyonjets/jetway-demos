@@ -9,6 +9,8 @@ Deploy one Next.js App Router image to two AWS Lambda functions. The web
 function sends a message to SQS and returns a job ID. The worker function logs
 the message with that same ID.
 
+[Next.js worker guide](https://jetway.run/docs/workers/nextjs)
+
 ## Deploy and queue a job
 
 Start Docker and select your development AWS profile and region. From this

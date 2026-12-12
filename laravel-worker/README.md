@@ -9,6 +9,8 @@ Deploy a Laravel app and its SQS worker to AWS Lambda. Jetway builds the
 FrankenPHP Dockerfile and deploys the same image to both functions. The web
 app dispatches a Laravel `ShouldQueue` job using Laravel’s SQS driver.
 
+[Laravel worker guide](https://jetway.run/docs/workers/laravel)
+
 ## Deploy and queue a job
 
 Start Docker and select your development AWS profile and region. Create a
