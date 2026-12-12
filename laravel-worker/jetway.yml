@@ -1,0 +1,7 @@
+name: laravel-worker
+build:
+  method: dockerfile
+worker:
+  enabled: true
+  timeout: 10
+  max_concurrency: 2

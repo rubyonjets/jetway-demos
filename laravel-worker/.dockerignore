@@ -1,0 +1,6 @@
+.env
+.jetway/
+jetway/env/
+vendor/
+bootstrap/cache/
+storage/
