@@ -1,0 +1,4 @@
+/.jetway/
+/.venv/
+__pycache__/
+/jetway/env/*.env

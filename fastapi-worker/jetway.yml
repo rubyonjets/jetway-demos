@@ -1,0 +1,5 @@
+name: fastapi-worker
+worker:
+  enabled: true
+  timeout: 15
+  max_concurrency: 2

@@ -8,6 +8,8 @@
 Deploy a FastAPI app with one JSON endpoint to AWS Lambda. Jetway builds it
 from source with Buildpacks. The app’s `Procfile` sets the Uvicorn start command.
 
+For background jobs, see the [FastAPI SQS worker demo](../fastapi-worker/).
+
 ## Run the Jetway image locally
 
 From this directory, build the image and start it:
