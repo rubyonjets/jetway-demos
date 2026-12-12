@@ -1,0 +1,7 @@
+*
+!Gemfile
+!Gemfile.lock
+!app.rb
+!config.ru
+!docker/
+!docker/Dockerfile

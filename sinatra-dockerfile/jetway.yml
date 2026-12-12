@@ -1,0 +1,4 @@
+name: sinatra-dockerfile
+build:
+  method: dockerfile
+  dockerfile: docker/Dockerfile

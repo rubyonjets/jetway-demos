@@ -1,6 +1,8 @@
 # Sinatra Demo
 
 This demo builds a small Rack app from source with Buildpacks.
+See [Sinatra with a custom Dockerfile](../sinatra-dockerfile/) for the
+Dockerfile example.
 
 ## Test the Jetway image locally
 

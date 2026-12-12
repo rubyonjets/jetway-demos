@@ -1,0 +1,5 @@
+/.jetway/
+/.bundle/
+/vendor/bundle/
+/.env
+/.env.*

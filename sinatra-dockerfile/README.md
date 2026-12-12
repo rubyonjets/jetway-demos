@@ -1,0 +1,20 @@
+# Sinatra with a custom Dockerfile
+
+Jetway builds the Sinatra demo using `docker/Dockerfile`, selected by
+`build.dockerfile` in `jetway.yml`. The app uses the name
+`sinatra-dockerfile`.
+
+## Try it locally
+
+    jetway build
+    docker run --rm -p 127.0.0.1:8080:8080 jetway-sinatra-dockerfile:latest
+
+From another terminal, run `curl -fsS http://127.0.0.1:8080/`. The Dockerfile
+sets the greeting to `Hello from Sinatra built with a custom Dockerfile!`.
+
+## Deploy to Lambda
+
+    jetway deploy
+
+Open the printed URL to see the same greeting.
+[Jetway Dockerfile guide](https://dev.jetway.run/docs/configuration/build#dockerfile)
