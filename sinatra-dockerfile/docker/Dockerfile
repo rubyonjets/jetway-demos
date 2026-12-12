@@ -7,6 +7,7 @@ RUN bundle install
 
 COPY app.rb config.ru ./
 
+ENV APP_ENV=production
 ENV DEMO_GREETING="Hello from Sinatra built with a custom Dockerfile!"
 EXPOSE 8080
 
