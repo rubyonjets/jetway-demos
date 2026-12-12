@@ -1,0 +1,4 @@
+.jetway/
+.next/
+node_modules/
+jetway/env/*.env

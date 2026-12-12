@@ -9,6 +9,8 @@ Deploy a Next.js App Router demo to AWS Lambda. It serves a server-rendered
 page, a JSON route handler, and a static asset. Jetway builds it from source
 with Buildpacks.
 
+For background jobs, see the [Next.js SQS worker demo](../nextjs-worker/).
+
 ## Run the Jetway image locally
 
 From this directory, build the image and start it:

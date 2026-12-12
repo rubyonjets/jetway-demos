@@ -1,0 +1,5 @@
+name: nextjs-worker
+worker:
+  enabled: true
+  timeout: 30
+  max_concurrency: 2
