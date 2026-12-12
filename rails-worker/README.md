@@ -5,8 +5,10 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
-Send a message to the web app. It enqueues an Active Job on SQS and returns
-a job ID. A separate AWS Lambda function reads the message and logs that same
+Send an authenticated `POST /jobs` request. Rails enqueues an Active Job on
+SQS and returns `202 Accepted` with a `job_id`. Lambda polls SQS and invokes
+the private worker. The Lambda Web Adapter forwards the event to
+`POST /_jetway/jobs`, where Rails runs `LogMessageJob` and logs the same job
 ID. The web app and worker use the same buildpack image.
 
 [Rails worker guide](https://jetway.run/docs/workers/rails)
@@ -42,7 +44,7 @@ header directly from the dotenv file to curl.
     ruby -lne 'key, value = $_.split("=", 2); puts "Authorization: Bearer #{value}" if key == "DEMO_TOKEN"' jetway/env/dev.env |
       curl -fsS -H @- -H 'Content-Type: application/json' --data '{"message":"Hello from the queue"}' "${demo_url%/}/jobs"
 
-Find the returned job ID in the worker logs.
+Look for `Worker completed job <job_id>` in the worker logs.
 
     jetway logs --worker --follow
 
