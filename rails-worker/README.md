@@ -47,6 +47,27 @@ Open the queue identified by `WorkerQueueUrl`. Choose **Send and receive
 messages**, paste the JSON into **Message body**, then choose **Send message**.
 The worker logs the ID from the body.
 
+## Enqueue from the Lambda console
+
+To enqueue through an IAM-authorized Lambda invocation, deploy the optional
+sender after the Rails worker stack. The script uses the AWS CLI, Docker
+Buildx, Ruby, and `jq`. Use the same AWS profile and region. Pass your worker
+stack name if you deployed to a different environment.
+
+    ./enqueue/deploy rails-worker-dev
+
+The script pushes a native Ruby Lambda image to the worker’s ECR repository,
+creates a companion CloudFormation stack, and prints the function name.
+Open that function’s **Test** tab and use this event.
+
+```json
+{"message":"Hello from Lambda"}
+```
+
+The [enqueue handler](enqueue/handler.rb) calls
+`LogMessageJob.perform_later(message)` and returns a `job_id` after SQS
+accepts the message. Match that ID in `jetway logs --worker --follow`.
+
 ## Test from the Lambda console
 
 To test the worker handler directly, open the worker function's **Test** tab
@@ -71,7 +92,14 @@ HTTP 204.
 
 ## Delete the demo
 
+If you deployed the optional sender, delete its companion stack first. Use
+the same stack name you passed to `enqueue/deploy`, with `-enqueue` appended.
+
+    aws cloudformation delete-stack --stack-name rails-worker-dev-enqueue
+    aws cloudformation wait stack-delete-complete --stack-name rails-worker-dev-enqueue
+
 After checking the worker logs, stop following them and delete the test
-stack. This removes both queues and any messages left in them.
+stack. This removes both queues and its ECR repository, including the enqueue
+image.
 
     jetway delete

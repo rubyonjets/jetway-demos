@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Lambda that enqueues the Jetway Rails worker demo job
+Parameters:
+  ImageUri:
+    Type: String
+  Architecture:
+    Type: String
+    AllowedValues: [arm64, x86_64]
+  WorkerQueueUrl:
+    Type: String
+  WorkerQueueArn:
+    Type: String
+Resources:
+  EnqueueLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
+      RetentionInDays: 14
+  EnqueueRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: Enqueue
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !Ref WorkerQueueArn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt EnqueueLogs.Arn
+  Enqueue:
+    Type: AWS::Lambda::Function
+    Properties:
+      PackageType: Image
+      Architectures: [!Ref Architecture]
+      Code:
+        ImageUri: !Ref ImageUri
+      Role: !GetAtt EnqueueRole.Arn
+      MemorySize: 512
+      Timeout: 30
+      LoggingConfig:
+        LogGroup: !Ref EnqueueLogs
+      Environment:
+        Variables:
+          AWS_ACTIVE_JOB_SQS_DEFAULT_URL: !Ref WorkerQueueUrl
+Outputs:
+  EnqueueFunctionName:
+    Value: !Ref Enqueue
