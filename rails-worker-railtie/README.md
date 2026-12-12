@@ -38,9 +38,8 @@ The [Railtie](gems/jetway-rails/lib/jetway-rails.rb) registers
 such route. The [endpoint](gems/jetway-rails/lib/jetway/worker_endpoint.rb)
 accepts one SQS record, checks its job name before Rails resolves it, then
 calls `ActiveJob::Base.execute`. It returns 204 on success and 422 for an
-invalid event or unlisted job. An unhandled job error produces a 500. The
-Lambda Web Adapter treats these errors as failed invocations so SQS can
-redeliver the message. Jobs must tolerate duplicate delivery.
+invalid event or unlisted job. An unhandled job error produces a 500. SQS
+can redeliver failed jobs, so make jobs safe to run more than once.
 
 ## What a custom adapter would change
 
@@ -64,6 +63,6 @@ Rails compatibility tests. The worker endpoint stays the same either way.
     jetway template:render
     jetway build
 
-Review `.jetway/templates/app.yml` locally.
+Review the deployment templates in `.jetway/templates/`.
 Follow the [deployment and job check](../rails-worker/README.md#deploy-and-queue-a-job)
 from **this directory**. The default stack is `rails-worker-railtie-dev`.

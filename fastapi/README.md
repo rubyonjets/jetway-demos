@@ -1,7 +1,7 @@
 # FastAPI Demo
 
-This app serves one JSON endpoint. Heroku’s Python buildpack installs the
-dependencies, and its Procfile buildpack starts Uvicorn on the assigned port.
+This app serves one JSON endpoint. Jetway builds it from source with
+Buildpacks. The app’s `Procfile` sets the Uvicorn start command.
 
 ## Run the Jetway image locally
 

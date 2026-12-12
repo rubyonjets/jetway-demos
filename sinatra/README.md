@@ -1,7 +1,6 @@
 # Sinatra Demo
 
-This is a small Rack app for trying Ruby buildpack detection. Run `jetway build`
-from this directory to build it with Pack.
+This demo builds a small Rack app from source with Buildpacks.
 
 ## Test the Jetway image locally
 
@@ -14,10 +13,9 @@ In a second terminal, check the response:
 
     curl --fail --silent --show-error http://127.0.0.1:8080/
 
-Expect `Hello from Sinatra on Jetway!`. Stop the container with Ctrl-C in the first
-terminal. This checks that the image still starts and serves the app through
-the Buildpacks `web` process. A deploy to Lambda checks the adapter's
-invocation path.
+Expect `Hello from Sinatra on Jetway!`. Stop the container with Ctrl-C in the
+first terminal. Run `jetway deploy` and open the printed URL to check the
+same response on Lambda.
 
 ## Run from source
 

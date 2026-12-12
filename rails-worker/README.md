@@ -8,13 +8,8 @@ The web app and worker use the same buildpack image.
 
     jetway template:render
 
-Open `.jetway/templates/parent.yml` for the deployment stack and
-`.jetway/templates/app.yml` for the web Lambda, private worker Lambda, SQS
-queue, dead-letter queue, and event source mapping.
-`.jetway/templates/parent-bootstrap.yml` contains the initial artifact
-bucket and image repository.
-`template:render` reads the same dotenv files as `deploy`. When you add
-runtime settings, the templates show variable names and parameter references.
+Review the templates in `.jetway/templates/` for the web and worker
+functions, queues, and runtime variable names.
 
 ## Deploy and queue a job
 
@@ -45,6 +40,6 @@ Find the returned job ID in the worker logs.
     jetway logs --service worker --follow
 
 After you see the job complete, stop following the logs and delete the test
-stack. The deployment owns both queues, including any messages left in them.
+stack. Deleting the stack removes both queues and any messages left in them.
 
     jetway delete

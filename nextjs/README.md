@@ -1,8 +1,7 @@
 # Next.js Demo
 
 This App Router demo serves a server-rendered page, a JSON route handler, and
-a static asset. Jetway builds the image with Heroku's Node.js buildpack using
-the app's `package.json` scripts.
+a static asset. Jetway builds it from source with Buildpacks.
 
 [Jetway project site](https://jetway.run/)
 
