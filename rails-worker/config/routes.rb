@@ -1,8 +1,7 @@
 Rails.application.routes.draw do
-  root "demo#show"
-  post "jobs", to: "demo#enqueue"
+  root to: ->(_env) { [200, {"content-type" => "text/plain"}, ["Rails worker demo"]] }
 
   if ENV["JETWAY_WORKER"] == "true"
-    post "_jetway/jobs", to: "demo#perform"
+    post "jetway/job", to: "jetway/jobs#create"
   end
 end

@@ -15,7 +15,7 @@ The difference is who writes the receiving code.
 | App setup | Plain Rails | With the Railtie |
 | --- | --- | --- |
 | Queue adapter | `:sqs` | `:sqs` |
-| Worker route | Conditional route in the app | Mounted by the Railtie |
+| Worker route | `/jetway/job`, configured in the app | `/_jetway/jobs`, mounted by the Railtie |
 | SQS event parsing | Controller method | Rack endpoint in the local gem |
 | Allowed jobs | Controller checks the class name | App lists job names in configuration |
 
@@ -74,3 +74,4 @@ Rails compatibility tests. The worker endpoint stays the same either way.
 Review the deployment templates in `.jetway/templates/`.
 Follow the [deployment and job check](../rails-worker/README.md#deploy-and-queue-a-job)
 from **this directory**. The default stack is `rails-worker-railtie-dev`.
+Use its queue URL and worker function for the console examples.
