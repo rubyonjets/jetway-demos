@@ -25,7 +25,7 @@ Select your development AWS profile and region, then run:
     AWS_PROFILE=dev AWS_REGION=us-west-2 jetway deploy
 
 Open the printed Function URL and check the same three paths. Change the
-heading in `app/page.js` and deploy again to see it update at the same URL.
+heading in `app/page.js`, run `jetway deploy` again, and check the update.
 Run `jetway delete` with the same profile and region to remove the demo.
 
 ## Run from source
