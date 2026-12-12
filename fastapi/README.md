@@ -1,7 +1,12 @@
 # FastAPI Demo
 
-This app serves one JSON endpoint. Jetway builds it from source with
-Buildpacks. The app’s `Procfile` sets the Uvicorn start command.
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
+Deploy a FastAPI app with one JSON endpoint to AWS Lambda. Jetway builds it
+from source with Buildpacks. The app’s `Procfile` sets the Uvicorn start command.
 
 ## Run the Jetway image locally
 

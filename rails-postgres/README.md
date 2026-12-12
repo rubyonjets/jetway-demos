@@ -1,6 +1,11 @@
 # Rails with PostgreSQL
 
-Deploy a Rails web app and SQS worker to Lambda using the same image.
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
+Deploy a Rails web app and SQS worker to AWS Lambda using the same image.
 The web app creates a pending run in PostgreSQL. The worker updates it when
 it reads the job from SQS.
 

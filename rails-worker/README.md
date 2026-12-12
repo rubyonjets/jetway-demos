@@ -1,8 +1,13 @@
 # Rails worker demo
 
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
 Send a message to the web app. It enqueues an Active Job on SQS and returns
-a job ID. A separate Lambda reads the message and logs that same ID.
-The web app and worker use the same buildpack image.
+a job ID. A separate AWS Lambda function reads the message and logs that same
+ID. The web app and worker use the same buildpack image.
 
 ## Review the AWS resources
 

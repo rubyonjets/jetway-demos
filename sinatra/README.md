@@ -1,6 +1,12 @@
 # Sinatra Demo
 
-This demo builds a small Rack app from source with Buildpacks.
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
+Deploy a small Sinatra app to AWS Lambda. Jetway builds the Rack app from
+source with Buildpacks.
 See [Sinatra with a custom Dockerfile](../sinatra-dockerfile/) for the
 Dockerfile example.
 

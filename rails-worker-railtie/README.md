@@ -1,8 +1,14 @@
 # Rails worker with an optional Railtie
 
-Compare this app with [rails-worker](../rails-worker). Both use
-`aws-activejob-sqs` for `perform_later`. They run the same job with the same
-CloudFormation resources. The difference is who writes the receiving code.
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
+Compare two ways to run a Rails worker on AWS Lambda. This app and
+[rails-worker](../rails-worker) both use `aws-activejob-sqs` for
+`perform_later`. They run the same job with the same CloudFormation resources.
+The difference is who writes the receiving code.
 
 | App setup | Plain Rails | With the Railtie |
 | --- | --- | --- |

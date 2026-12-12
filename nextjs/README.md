@@ -1,9 +1,13 @@
 # Next.js Demo
 
-This App Router demo serves a server-rendered page, a JSON route handler, and
-a static asset. Jetway builds it from source with Buildpacks.
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
 
-[Jetway project site](https://jetway.run/)
+Deploy a Next.js App Router demo to AWS Lambda. It serves a server-rendered
+page, a JSON route handler, and a static asset. Jetway builds it from source
+with Buildpacks.
 
 ## Run the Jetway image locally
 
