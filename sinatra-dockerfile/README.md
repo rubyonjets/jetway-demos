@@ -1,3 +1,10 @@
+<a href="https://jetway.run/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/jetway-mark.png">
+    <img alt="Jetway" src="../assets/jetway-mark-light.png" width="56" height="56">
+  </picture>
+</a>
+
 # Sinatra with a custom Dockerfile
 
 Jetway builds the Sinatra demo using `docker/Dockerfile`, selected by
@@ -17,4 +24,4 @@ sets the greeting to `Hello from Sinatra built with a custom Dockerfile!`.
     jetway deploy
 
 Open the printed URL to see the same greeting.
-[Jetway Dockerfile guide](https://dev.jetway.run/docs/configuration/build#dockerfile)
+[Jetway Dockerfile guide](https://jetway.run/docs/configuration/build#dockerfile)
