@@ -1,11 +1,15 @@
-<a href="https://jetway.run/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.boltops.com/tools/jetway/brand/jetway-mark.png">
-    <img alt="Jetway" src="https://img.boltops.com/tools/jetway/brand/jetway-mark-light.png" width="56" height="56">
-  </picture>
-</a>
-
 # Sinatra with a custom Dockerfile
+
+<p>
+  <a href="https://jetway.run/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.boltops.com/tools/jetway/brand/jetway-mark.png">
+      <img alt="" src="https://img.boltops.com/tools/jetway/brand/jetway-mark-light.png" width="20" height="20" align="middle">
+    </picture>
+    <strong>Jetway example</strong>
+  </a>
+  · AWS Lambda
+</p>
 
 Jetway builds the Sinatra demo using `docker/Dockerfile`, selected by
 `build.dockerfile` in `jetway.yml`. The app uses the name
