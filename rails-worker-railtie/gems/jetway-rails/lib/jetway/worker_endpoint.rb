@@ -7,11 +7,11 @@ module Jetway
     end
 
     def call(env)
-      payload = parse_event(env.fetch("rack.input").read)
-      return [422, {}, []] unless payload && @jobs.include?(payload["job_class"])
+      payloads = parse_event(env.fetch("rack.input").read)
+      return [422, {}, []] unless payloads
 
       # Let an unhandled job exception fail the invocation for SQS redelivery.
-      ActiveJob::Base.execute(payload)
+      payloads.each { |payload| ActiveJob::Base.execute(payload) }
       [204, {}, []]
     end
 
@@ -20,13 +20,16 @@ module Jetway
     def parse_event(body)
       event = JSON.parse(body)
       records = event["Records"] if event.is_a?(Hash)
-      return unless records.is_a?(Array) && records.length == 1
+      return unless records.is_a?(Array) && records.any?
 
-      record = records.first
-      return unless record.is_a?(Hash) && record["eventSource"] == "aws:sqs" && record["body"].is_a?(String)
+      records.map do |record|
+        break unless record.is_a?(Hash) && record["eventSource"] == "aws:sqs" && record["body"].is_a?(String)
 
-      payload = JSON.parse(record["body"])
-      payload if payload.is_a?(Hash)
+        payload = JSON.parse(record["body"])
+        break unless payload.is_a?(Hash) && @jobs.include?(payload["job_class"])
+
+        payload
+      end
     rescue JSON::ParserError
       nil
     end

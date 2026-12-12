@@ -1,25 +1,28 @@
 module Jetway
   class JobsController < ActionController::API
     def create
-      payload = job_payload
-      return head :unprocessable_entity unless payload&.fetch("job_class", nil) == "LogMessageJob"
+      payloads = job_payloads
+      return head :unprocessable_entity unless payloads
 
-      ActiveJob::Base.execute(payload)
+      payloads.each { |payload| ActiveJob::Base.execute(payload) }
       head :no_content
     end
 
     private
 
-    def job_payload
+    def job_payloads
       event = JSON.parse(request.raw_post)
       records = event["Records"] if event.is_a?(Hash)
-      return unless records.is_a?(Array) && records.one?
+      return unless records.is_a?(Array) && records.any?
 
-      record = records.first
-      return unless record.is_a?(Hash) && record["eventSource"] == "aws:sqs" && record["body"].is_a?(String)
+      records.map do |record|
+        break unless record.is_a?(Hash) && record["eventSource"] == "aws:sqs" && record["body"].is_a?(String)
 
-      payload = JSON.parse(record["body"])
-      payload if payload.is_a?(Hash)
+        payload = JSON.parse(record["body"])
+        break unless payload.is_a?(Hash) && payload["job_class"] == "DemoJob"
+
+        payload
+      end
     rescue JSON::ParserError
       nil
     end

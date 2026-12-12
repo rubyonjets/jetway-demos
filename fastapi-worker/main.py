@@ -31,7 +31,7 @@ class SqsRecord(BaseModel):
 
 
 class SqsEvent(BaseModel):
-    Records: Annotated[list[SqsRecord], Field(min_length=1, max_length=1)]
+    Records: Annotated[list[SqsRecord], Field(min_length=1)]
 
 
 @app.get("/")
@@ -62,16 +62,18 @@ async def process_job(request: Request) -> Response:
 
     try:
         event = SqsEvent.model_validate_json(await request.body())
-        record = event.Records[0]
-        job = Job.model_validate_json(record.body)
+        jobs = [
+            (Job.model_validate_json(record.body), record.attributes.ApproximateReceiveCount)
+            for record in event.Records
+        ]
     except ValidationError:
-        raise HTTPException(status_code=400, detail="Expected one SQS job record") from None
+        raise HTTPException(status_code=400, detail="Expected SQS job records") from None
 
-    attempt = record.attributes.ApproximateReceiveCount
-    log = {"jobId": str(job.jobId), "attempt": attempt}
-    if job.retryOnce and attempt == 1:
-        print(json.dumps({"event": "job.retry", **log}), flush=True)
-        raise HTTPException(status_code=503, detail="Simulated transient failure")
+    for job, attempt in jobs:
+        log = {"jobId": str(job.jobId), "attempt": attempt}
+        if job.retryOnce and attempt == 1:
+            print(json.dumps({"event": "job.retry", **log}), flush=True)
+            raise HTTPException(status_code=503, detail="Simulated transient failure")
 
-    print(json.dumps({"event": "job.processed", **log, "message": job.message}), flush=True)
+        print(json.dumps({"event": "job.processed", **log, "message": job.message}), flush=True)
     return Response(status_code=204)

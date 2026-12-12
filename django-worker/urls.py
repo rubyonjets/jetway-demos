@@ -41,21 +41,24 @@ def enqueue(request):
 def process_task(request):
     try:
         records = json.loads(request.body)["Records"]
-        if not isinstance(records, list) or len(records) != 1:
+        if not isinstance(records, list) or not records:
             raise ValueError
-        record = records[0]
-        if record["eventSource"] != "aws:sqs":
-            raise ValueError
-        message = TaskMessage.from_json(record["body"])
-        attempt = int(record["attributes"]["ApproximateReceiveCount"])
-    except (KeyError, TypeError, ValueError):
-        return JsonResponse({"error": "Expected one SQS task record"}, status=400)
 
-    if message.task_path != log_message.module_path:
-        return JsonResponse({"error": "Unknown task"}, status=400)
+        tasks = []
+        for record in records:
+            if record["eventSource"] != "aws:sqs":
+                raise ValueError
+            message = TaskMessage.from_json(record["body"])
+            if message.task_path != log_message.module_path:
+                return JsonResponse({"error": "Unknown task"}, status=400)
+            attempt = int(record["attributes"]["ApproximateReceiveCount"])
+            tasks.append((message, attempt))
+    except (KeyError, TypeError, ValueError):
+        return JsonResponse({"error": "Expected SQS task records"}, status=400)
 
     try:
-        log_message.call(*message.args, job_id=message.id, attempt=attempt, **message.kwargs)
+        for message, attempt in tasks:
+            log_message.call(*message.args, job_id=message.id, attempt=attempt, **message.kwargs)
     except RetryOnce:
         return HttpResponse(status=503)
     return HttpResponse(status=204)

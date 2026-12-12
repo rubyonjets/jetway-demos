@@ -29,17 +29,20 @@ Route::post('/_jetway/jobs', function (Request $request) {
     abort_unless(getenv('JETWAY_WORKER') === 'true', 404);
 
     $event = Validator::make($request->json()->all(), [
-        'Records' => ['required', 'list', 'size:1'],
-        'Records.0.eventSource' => ['required', 'in:aws:sqs'],
-        'Records.0.messageId' => ['required', 'string'],
-        'Records.0.body' => ['required', 'json'],
-        'Records.0.attributes.ApproximateReceiveCount' => ['required', 'integer', 'min:1'],
+        'Records' => ['required', 'list'],
+        'Records.*.eventSource' => ['required', 'in:aws:sqs'],
+        'Records.*.messageId' => ['required', 'string'],
+        'Records.*.body' => ['required', 'json'],
+        'Records.*.attributes.ApproximateReceiveCount' => ['required', 'integer', 'min:1'],
     ])->validate();
 
-    $job = new DeliveredSqsJob(app(), $event['Records'][0], config('queue.connections.sqs.queue'));
-    $job->fire();
+    $queue = config('queue.connections.sqs.queue');
+    foreach ($event['Records'] as $record) {
+        $job = new DeliveredSqsJob(app(), $record, $queue);
+        $job->fire();
 
-    abort_if($job->isReleased() || $job->hasFailed(), 503, 'Job did not complete');
+        abort_if($job->isReleased() || $job->hasFailed(), 503, 'Job did not complete');
+    }
 
     return response()->noContent();
 });

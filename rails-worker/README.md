@@ -5,7 +5,7 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
-`LogMessageJob.perform_later` sends a serialized Active Job to Amazon SQS.
+`DemoJob.perform_later` sends a serialized Active Job to Amazon SQS.
 The private worker Lambda runs the job and logs its ID. The demo has no
 HTTP endpoint for enqueuing jobs.
 
@@ -31,7 +31,7 @@ shell, then enqueue from Ruby using the same AWS profile and region.
 
     export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
     bundle install
-    bundle exec ruby -r ./config/environment -e 'puts LogMessageJob.perform_later("Hello from SQS").job_id'
+    bundle exec ruby -r ./config/environment -e 'puts DemoJob.perform_later("Hello from SQS").job_id'
 
 Look for `Worker completed job <job_id>` in the worker logs.
 
@@ -41,65 +41,50 @@ Look for `Worker completed job <job_id>` in the worker logs.
 
 Generate the same serialized job body locally.
 
-    bundle exec ruby -r ./config/environment -r json -e 'puts JSON.generate(LogMessageJob.new("Hello from SQS").serialize)'
+    bundle exec ruby -r ./config/environment -r json -e 'puts JSON.generate(DemoJob.new("Hello from SQS").serialize)'
+
+The body contains `job_class`, `job_id`, `arguments`, and other Active Job
+metadata. The worker parses each record’s JSON body into the hash that
+`ActiveJob::Base.execute` receives.
+[Example payload](https://jetway.run/docs/workers/rails#job-payload)
 
 Open the queue identified by `WorkerQueueUrl`. Choose **Send and receive
 messages**, paste the JSON into **Message body**, then choose **Send message**.
 The worker logs the ID from the body.
 
-## Enqueue from the Lambda console
-
-To enqueue through an IAM-authorized Lambda invocation, deploy the optional
-sender after the Rails worker stack. The script uses the AWS CLI, Docker
-Buildx, Ruby, and `jq`. Use the same AWS profile and region. Pass your worker
-stack name if you deployed to a different environment.
-
-    ./enqueue/deploy rails-worker-dev
-
-The script pushes a native Ruby Lambda image to the worker’s ECR repository,
-creates a companion CloudFormation stack, and prints the function name.
-Open that function’s **Test** tab and use this event.
-
-```json
-{"message":"Hello from Lambda"}
-```
-
-The [enqueue handler](enqueue/handler.rb) calls
-`LogMessageJob.perform_later(message)` and returns a `job_id` after SQS
-accepts the message. Match that ID in `jetway logs --worker --follow`.
-
 ## Test from the Lambda console
 
 To test the worker handler directly, open the worker function's **Test** tab
-and use this event. This invokes the worker with a sample SQS record and skips
-the queue. For an end-to-end check, send a message through SQS.
+and use this event. This invokes the worker with two sample SQS records and
+skips the queue. For an end-to-end batch test, set `worker.batch_size` to
+2 in `jetway.yml`, deploy, and send jobs through SQS. Lambda can deliver up
+to two records per invocation.
 
 ```json
 {
   "Records": [
     {
       "eventSource": "aws:sqs",
-      "body": "{\"job_class\":\"LogMessageJob\",\"job_id\":\"2b3a5dc1-c78e-45bd-a118-1b4a13b272a2\",\"queue_name\":\"default\",\"arguments\":[\"Hello from Lambda Test\"],\"executions\":0,\"exception_executions\":{}}"
+      "body": "{\"job_class\":\"DemoJob\",\"job_id\":\"2b3a5dc1-c78e-45bd-a118-1b4a13b272a2\",\"queue_name\":\"default\",\"arguments\":[\"First job from Lambda Test\"],\"executions\":0,\"exception_executions\":{}}"
+    },
+    {
+      "eventSource": "aws:sqs",
+      "body": "{\"job_class\":\"DemoJob\",\"job_id\":\"d1c5df14-57a8-459f-9fcb-51bd62e9aee0\",\"queue_name\":\"default\",\"arguments\":[\"Second job from Lambda Test\"],\"executions\":0,\"exception_executions\":{}}"
     }
   ]
 }
 ```
 
 The Web Adapter forwards the event to `POST /jetway/jobs` inside the worker.
-`Jetway::JobsController#create` calls `ActiveJob::Base.execute` with the
-parsed job body. The job logs `Hello from Lambda Test` and the handler returns
-HTTP 204.
+`Jetway::JobsController#create` passes each record’s original `DemoJob`
+payload to `ActiveJob::Base.execute`.
+Look for both job IDs in the worker logs. The handler returns HTTP 204 once
+both jobs succeed. If a job fails during SQS delivery, the entire batch can
+be retried.
 
 ## Delete the demo
 
-If you deployed the optional sender, delete its companion stack first. Use
-the same stack name you passed to `enqueue/deploy`, with `-enqueue` appended.
-
-    aws cloudformation delete-stack --stack-name rails-worker-dev-enqueue
-    aws cloudformation wait stack-delete-complete --stack-name rails-worker-dev-enqueue
-
 After checking the worker logs, stop following them and delete the test
-stack. This removes both queues and its ECR repository, including the enqueue
-image.
+stack. This removes both queues and the stack’s ECR repository.
 
     jetway delete

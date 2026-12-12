@@ -44,8 +44,8 @@ end
 The [Railtie](gems/jetway-rails/lib/jetway-rails.rb) registers
 `POST /_jetway/jobs` only when `JETWAY_WORKER=true`. The web Lambda has no
 such route. The [endpoint](gems/jetway-rails/lib/jetway/worker_endpoint.rb)
-accepts one SQS record, checks its job name before Rails resolves it, then
-calls `ActiveJob::Base.execute`. It returns 204 on success and 422 for an
+checks the job name in each SQS record before Rails resolves it, then calls
+`ActiveJob::Base.execute` for each job. It returns 204 on success and 422 for an
 invalid event or unlisted job. An unhandled job error produces a 500. SQS
 can redeliver failed jobs, so make jobs safe to run more than once.
 
