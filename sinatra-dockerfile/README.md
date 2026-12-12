@@ -1,7 +1,7 @@
 <a href="https://jetway.run/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/jetway-mark.png">
-    <img alt="Jetway" src="../assets/jetway-mark-light.png" width="56" height="56">
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.boltops.com/tools/jetway/brand/jetway-mark.png">
+    <img alt="Jetway" src="https://img.boltops.com/tools/jetway/brand/jetway-mark-light.png" width="56" height="56">
   </picture>
 </a>
 
