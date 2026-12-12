@@ -1,19 +1,13 @@
 # Sinatra with a custom Dockerfile
 
-<p>
-  <a href="https://jetway.run/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://img.boltops.com/tools/jetway/brand/jetway-mark.png">
-      <img alt="" src="https://img.boltops.com/tools/jetway/brand/jetway-mark-light.png" width="20" height="20" align="middle">
-    </picture>
-    <strong>Jetway example</strong>
-  </a>
-  · AWS Lambda
-</p>
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
 
-Jetway builds the Sinatra demo using `docker/Dockerfile`, selected by
-`build.dockerfile` in `jetway.yml`. The app uses the name
-`sinatra-dockerfile`.
+Build this Sinatra app from a custom Dockerfile and deploy it to AWS Lambda.
+The `build.dockerfile` setting in `jetway.yml` points to `docker/Dockerfile`.
+Jetway uses `sinatra-dockerfile` as the app name.
 
 ## Try it locally
 
