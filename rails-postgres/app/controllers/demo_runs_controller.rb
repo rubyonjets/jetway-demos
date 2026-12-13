@@ -6,7 +6,7 @@ class DemoRunsController < ActionController::API
   end
 
   def create
-    return head :service_unavailable unless ENV["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"].present?
+    return head :service_unavailable unless ENV["JETWAY_WORKER_QUEUE_URL"].present?
 
     run = DemoRun.create!
     job = ProcessDemoRunJob.perform_later(run.id)

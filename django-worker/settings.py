@@ -12,7 +12,7 @@ TASKS = {
     "default": {
         "BACKEND": "django_tasks_sqs.SQSBackend",
         "OPTIONS": {
-            "queue_urls": {"default": os.environ["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"]},
+            "queue_urls": {"default": os.environ["JETWAY_WORKER_QUEUE_URL"]},
         },
     },
 }

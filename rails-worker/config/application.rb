@@ -9,8 +9,11 @@ module RailsWorkerDemo
     config.api_only = true
     config.eager_load = false
     config.logger = ActiveSupport::Logger.new($stdout)
-    if ENV["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"].present?
+    if (queue_url = ENV["JETWAY_WORKER_QUEUE_URL"].presence)
       require "aws-activejob-sqs"
+      Aws::ActiveJob::SQS.configure do |sqs|
+        sqs.queues = {default: {url: queue_url}}
+      end
       config.active_job.queue_adapter = :sqs
     end
   end

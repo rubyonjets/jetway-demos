@@ -5,7 +5,7 @@ return [
     'connections' => [
         'sqs' => [
             'driver' => 'sqs',
-            'queue' => env('AWS_ACTIVE_JOB_SQS_DEFAULT_URL'),
+            'queue' => env('JETWAY_WORKER_QUEUE_URL'),
             'region' => env('AWS_REGION'),
         ],
     ],

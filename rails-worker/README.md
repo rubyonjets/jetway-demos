@@ -9,6 +9,9 @@
 The private worker Lambda runs the job and logs its ID. The demo has no
 HTTP endpoint for enqueuing jobs.
 
+[The Rails app configuration](config/application.rb) maps the Active Job
+`default` queue to `JETWAY_WORKER_QUEUE_URL`.
+
 [Rails worker guide](https://jetway.run/docs/workers/rails)
 
 ## Deploy and queue a job
@@ -29,7 +32,7 @@ settings and add `SECRET_KEY_BASE` if it is missing.
 Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in your
 shell, then enqueue from Ruby using the same AWS profile and region.
 
-    export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
+    export JETWAY_WORKER_QUEUE_URL='<WorkerQueueUrl>'
     bundle install
     bundle exec ruby -r ./config/environment -e 'puts DemoJob.perform_later("Hello from SQS").job_id'
 

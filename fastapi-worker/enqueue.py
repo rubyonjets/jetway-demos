@@ -14,7 +14,7 @@ if __name__ == "__main__":
 
     job = DemoJob(job_class="DemoJob", job_id=uuid4(), arguments=(args.message,))
     boto3.client("sqs").send_message(
-        QueueUrl=os.environ["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"],
+        QueueUrl=os.environ["JETWAY_WORKER_QUEUE_URL"],
         MessageBody=job.model_dump_json(),
     )
     print(job.job_id)

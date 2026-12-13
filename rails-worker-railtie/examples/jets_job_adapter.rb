@@ -26,7 +26,7 @@ module ActiveJob::QueueAdapters
       raise ArgumentError, "Only the default queue is configured" unless job.queue_name == "default"
 
       response = @client.send_message(
-        queue_url: ENV.fetch("AWS_ACTIVE_JOB_SQS_DEFAULT_URL"),
+        queue_url: ENV.fetch("JETWAY_WORKER_QUEUE_URL"),
         message_body: JSON.generate(job.serialize),
         **options
       )

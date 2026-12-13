@@ -30,7 +30,7 @@ existing settings. To create a new file, run these commands.
 Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in
 your shell and run the sender using the same AWS profile and region.
 
-    export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
+    export JETWAY_WORKER_QUEUE_URL='<WorkerQueueUrl>'
     python -m venv "$HOME/.venvs/jetway-django-worker"
     . "$HOME/.venvs/jetway-django-worker/bin/activate"
     python -m pip install -r requirements.txt

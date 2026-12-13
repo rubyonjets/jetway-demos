@@ -35,8 +35,11 @@ the jobs the worker may run. Jetway supplies the queue URL on deployment.
 ```ruby
 config.jetway.worker_jobs = %w[LogMessageJob]
 
-if ENV["AWS_ACTIVE_JOB_SQS_DEFAULT_URL"].present?
+if (queue_url = ENV["JETWAY_WORKER_QUEUE_URL"].presence)
   require "aws-activejob-sqs"
+  Aws::ActiveJob::SQS.configure do |sqs|
+    sqs.queues = {default: {url: queue_url}}
+  end
   config.active_job.queue_adapter = :sqs
 end
 ```
@@ -53,7 +56,7 @@ can redeliver failed jobs, so make jobs safe to run more than once.
 
 [examples/jets_job_adapter.rb](examples/jets_job_adapter.rb) shows a small
 Jets 6–style sender. The demo leaves it unloaded. To try it locally, replace
-the two lines inside the queue URL condition in config/application.rb.
+the body of the queue URL condition in config/application.rb.
 
 ```ruby
 require_relative "../examples/jets_job_adapter"

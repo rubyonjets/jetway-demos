@@ -5,8 +5,8 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Str;
 
-if ($argc !== 2 || !getenv('AWS_ACTIVE_JOB_SQS_DEFAULT_URL')) {
-    fwrite(STDERR, 'Set AWS_ACTIVE_JOB_SQS_DEFAULT_URL and run php enqueue.php "Hello from SQS"'.PHP_EOL);
+if ($argc !== 2 || !getenv('JETWAY_WORKER_QUEUE_URL')) {
+    fwrite(STDERR, 'Set JETWAY_WORKER_QUEUE_URL and run php enqueue.php "Hello from SQS"'.PHP_EOL);
     exit(1);
 }
 

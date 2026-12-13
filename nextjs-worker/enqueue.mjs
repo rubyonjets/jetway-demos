@@ -1,9 +1,9 @@
 import { SendMessageCommand, SQSClient } from "@aws-sdk/client-sqs";
 import { DemoJob } from "./demo-job.mjs";
 
-const queueUrl = process.env.AWS_ACTIVE_JOB_SQS_DEFAULT_URL;
+const queueUrl = process.env.JETWAY_WORKER_QUEUE_URL;
 if (process.argv.length !== 3 || !queueUrl) {
-  console.error('Set AWS_ACTIVE_JOB_SQS_DEFAULT_URL and run node enqueue.mjs "Hello from SQS"');
+  console.error('Set JETWAY_WORKER_QUEUE_URL and run node enqueue.mjs "Hello from SQS"');
   process.exit(1);
 }
 

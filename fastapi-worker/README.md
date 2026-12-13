@@ -20,7 +20,7 @@ Select your AWS profile and region, start Docker, and run from this directory.
 Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in
 your shell and run the sender using the same AWS profile and region.
 
-    export AWS_ACTIVE_JOB_SQS_DEFAULT_URL='<WorkerQueueUrl>'
+    export JETWAY_WORKER_QUEUE_URL='<WorkerQueueUrl>'
     python -m venv "$HOME/.venvs/jetway-fastapi-worker"
     . "$HOME/.venvs/jetway-fastapi-worker/bin/activate"
     python -m pip install -r requirements.txt
