@@ -27,7 +27,7 @@ your shell and run the sender using the same AWS profile and region.
 The sender prints the job ID after SQS accepts the message. Look for
 `Worker completed job <job_id>` in the worker logs.
 
-    jetway logs --worker --follow
+    jetway logs --function worker --follow
 
 ## Send from the SQS console
 

@@ -1,0 +1,6 @@
+worker:
+  queues:
+    urgent:
+      memory_size: 1024
+      max_concurrency: 2
+      reserved_concurrency: 2

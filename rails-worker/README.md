@@ -38,7 +38,28 @@ shell, then enqueue from Ruby using the same AWS profile and region.
 
 Look for `Worker completed job <job_id>` in the worker logs.
 
-    jetway logs --worker --follow
+    jetway logs --function worker --follow
+
+## Send a job to a named queue
+
+The [queues overlay](jetway/queues.yml) adds an `urgent` worker. The same
+`DemoJob` and worker route handle both queues. The sender reads the queue
+map and selects a destination by name. Set
+`SECRET_KEY_BASE` in `jetway/env/queues.env` using the same steps as for dev.
+
+    JETWAY_ENV=queues jetway deploy
+    JETWAY_ENV=queues jetway function:list
+
+Copy the JSON value of `WorkerQueueUrls` from the CloudFormation outputs.
+Use it to send a job from Ruby and find its completion in the urgent logs.
+
+    export JETWAY_WORKER_QUEUE_URLS='<WorkerQueueUrls>'
+    bundle exec ruby -r ./config/environment -e 'puts DemoJob.set(queue: :urgent).perform_later("Hello from urgent").job_id'
+    JETWAY_ENV=queues jetway logs --function worker:urgent --follow
+
+Stop following the logs and delete the test environment when finished.
+
+    JETWAY_ENV=queues jetway delete
 
 ## Run a scheduled job
 
@@ -50,7 +71,7 @@ Set `SECRET_KEY_BASE` in `jetway/env/scheduler.env` using the same steps as
 for dev, then deploy the scheduler environment.
 
     JETWAY_ENV=scheduler jetway deploy
-    JETWAY_ENV=scheduler jetway logs --worker --follow
+    JETWAY_ENV=scheduler jetway logs --function worker --follow
 
 Stop following the logs and delete the test environment when finished.
 

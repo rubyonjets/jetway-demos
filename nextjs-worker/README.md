@@ -27,7 +27,7 @@ your shell and run the sender using the same AWS profile and region.
 The sender prints the job ID after SQS accepts the message. Look for
 `Worker completed job <job_id>` in the worker logs.
 
-    jetway logs --worker --follow
+    jetway logs --function worker --follow
 
 ## Run a scheduled job
 
@@ -36,7 +36,7 @@ queue every minute. [The job binding](scheduled-jobs.mjs) runs `DemoJob` and
 logs `Scheduled demo_tick at` with the intended time.
 
     JETWAY_ENV=scheduler jetway deploy
-    JETWAY_ENV=scheduler jetway logs --worker --follow
+    JETWAY_ENV=scheduler jetway logs --function worker --follow
 
 Stop following the logs and delete the test environment when finished.
 
