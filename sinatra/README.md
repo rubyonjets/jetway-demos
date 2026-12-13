@@ -23,7 +23,7 @@ In a second terminal, check the response:
 
 Expect `Hello from Sinatra on Jetway!`. Stop the container with Ctrl-C in the
 first terminal. Run `jetway deploy` and open the printed URL to check the
-same response on Lambda.
+same response on Lambda. Run `jetway delete` when you’re done.
 
 ## Run from source
 

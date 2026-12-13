@@ -21,5 +21,6 @@ sets the greeting to `Hello from Sinatra built with a custom Dockerfile!`.
 
     jetway deploy
 
-Open the printed URL to see the same greeting.
+Open the printed URL to see the same greeting. Run `jetway delete` with
+the same AWS profile and region when you’re done.
 [Jetway Dockerfile guide](https://jetway.run/docs/configuration/build#dockerfile)

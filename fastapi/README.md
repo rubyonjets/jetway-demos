@@ -26,9 +26,9 @@ Ctrl-C in the first terminal.
 
 ## Deploy to AWS Lambda
 
-Select your development AWS profile and region, then run:
+With your AWS profile and region selected, run:
 
-    AWS_PROFILE=dev AWS_REGION=us-west-2 jetway deploy
+    jetway deploy
 
 Open the printed Function URL to see the same JSON response. Run
 `jetway delete` with the same profile and region to remove the deployment.

@@ -1,0 +1,28 @@
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/jetway-mark.png"
+       alt="Jetway" width="56">
+</a>
+
+# Jetway demos
+
+Deploy these apps to AWS Lambda with [Jetway](https://jetway.run/). Start
+Docker, configure your AWS credentials, and
+[install Jetway](https://jetway.run/docs#install).
+
+    git clone https://github.com/rubyonjets/jetway-demos.git
+    cd jetway-demos/sinatra
+    jetway deploy
+
+Open the printed URL. Run `jetway delete` from the same directory with the
+same AWS profile and region when you're done.
+
+| What to try | Examples |
+| --- | --- |
+| Web apps and APIs | [Next.js](nextjs/), [FastAPI](fastapi/), [Rails](rails/), [Django](django/), [Laravel](laravel/), [Sinatra](sinatra/), [Express](express/), [ASP.NET Core](aspnet-core/) |
+| Custom Dockerfile | [Sinatra](sinatra-dockerfile/) |
+| SQS workers | [Rails](rails-worker/), [Next.js](nextjs-worker/), [FastAPI](fastapi-worker/), [Django](django-worker/), [Laravel](laravel-worker/) |
+| Rails with PostgreSQL | [Web app and worker](rails-postgres/) |
+| Optional Rails worker helper | [Railtie](rails-worker-railtie/) |
+
+[Deploy walkthroughs](https://jetway.run/deploy/) ·
+[Worker guides](https://jetway.run/docs/workers)

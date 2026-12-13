@@ -26,9 +26,9 @@ In another terminal, check the page, JSON response, and static asset:
 
 ## Deploy to AWS Lambda
 
-Select your development AWS profile and region, then run:
+With your AWS profile and region selected, run:
 
-    AWS_PROFILE=dev AWS_REGION=us-west-2 jetway deploy
+    jetway deploy
 
 Open the printed Function URL and check the same three paths. Change the
 heading in `app/page.js`, run `jetway deploy` again, and check the update.

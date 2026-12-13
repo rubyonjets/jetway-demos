@@ -1,0 +1,6 @@
+.env
+.env.*
+.jetway/
+jetway/env/
+bin/
+obj/
