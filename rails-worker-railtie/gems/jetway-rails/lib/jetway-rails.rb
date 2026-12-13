@@ -16,7 +16,7 @@ module Jetway
 
       endpoint = WorkerEndpoint.new(jobs)
       app.routes.prepend do
-        post "_jetway/jobs", to: endpoint
+        post "jetway/jobs", to: endpoint
       end
     end
   end

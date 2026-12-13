@@ -1,5 +1,6 @@
 name: rails-worker-railtie
 worker:
   enabled: true
+  path: /jetway/jobs
   timeout: 30
   max_concurrency: 2

@@ -10,12 +10,12 @@ Compare two ways to run a Rails worker on AWS Lambda. This app and
 `perform_later`. They run the same job with the same CloudFormation resources.
 The difference is who writes the receiving code.
 
-[Rails worker guide](https://jetway.run/docs/workers/rails#railtie)
+[Rails worker guide](https://jetway.run/docs/workers/rails)
 
 | App setup | Plain Rails | With the Railtie |
 | --- | --- | --- |
 | Queue adapter | `:sqs` | `:sqs` |
-| Worker route | `/jetway/jobs`, configured in the app | `/_jetway/jobs`, mounted by the Railtie |
+| Worker route | `/jetway/jobs`, configured in the app | `/jetway/jobs`, mounted by the Railtie |
 | SQS event parsing | Controller method | Rack endpoint in the local gem |
 | Allowed jobs | Controller checks the class name | App lists job names in configuration |
 
@@ -42,7 +42,7 @@ end
 ```
 
 The [Railtie](gems/jetway-rails/lib/jetway-rails.rb) registers
-`POST /_jetway/jobs` only when `JETWAY_WORKER=true`. The web Lambda has no
+`POST /jetway/jobs` only when `JETWAY_WORKER=true`. The web Lambda has no
 such route. The [endpoint](gems/jetway-rails/lib/jetway/worker_endpoint.rb)
 checks the job name in each SQS record before Rails resolves it, then calls
 `ActiveJob::Base.execute` for each job. It returns 204 on success and 422 for an
