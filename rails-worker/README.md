@@ -40,6 +40,24 @@ Look for `Worker completed job <job_id>` in the worker logs.
 
     jetway logs --worker --follow
 
+## Run a scheduled job
+
+The [scheduler overlay](jetway/scheduler.yml) sends `demo_tick` to the worker
+queue every minute. The worker runs `DemoJob` and logs `Scheduled demo_tick at`
+with the intended time.
+
+Set `SECRET_KEY_BASE` in `jetway/env/scheduler.env` using the same steps as
+for dev, then deploy the scheduler environment.
+
+    JETWAY_ENV=scheduler jetway deploy
+    JETWAY_ENV=scheduler jetway logs --worker --follow
+
+Stop following the logs and delete the test environment when finished.
+
+    JETWAY_ENV=scheduler jetway delete
+
+[Rails scheduled jobs guide](https://jetway.run/docs/configuration/schedules/rails)
+
 ## Send from the SQS console
 
 Generate the same serialized job body locally.
