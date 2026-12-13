@@ -40,24 +40,27 @@ Look for `Worker completed job <job_id>` in the worker logs.
 
     jetway logs --function worker --follow
 
-## Send a job to a named queue
+## Run the multiple-queue demo
 
-The [queues overlay](jetway/queues.yml) adds an `urgent` worker. The same
-`DemoJob` and worker route handle both queues. The sender reads the queue
-map and selects a destination by name. Set
-`SECRET_KEY_BASE` in `jetway/env/queues.env` using the same steps as for dev.
+The [queues overlay](jetway/queues.yml) adds `urgent` alongside `default`.
+The same `DemoJob` and worker route handle both. Set `SECRET_KEY_BASE` in
+`jetway/env/queues.env` using the same steps as for dev.
 
     JETWAY_ENV=queues jetway deploy
     JETWAY_ENV=queues jetway function:list
 
 Copy the JSON value of `WorkerQueueUrls` from the CloudFormation outputs.
-Use it to send a job from Ruby and find its completion in the urgent logs.
+Send the same job to both queues, then look for the matching job ID in each
+worker’s logs.
 
     export JETWAY_WORKER_QUEUE_URLS='<WorkerQueueUrls>'
+    bundle install
+    bundle exec ruby -r ./config/environment -e 'puts DemoJob.perform_later("Hello from default").job_id'
     bundle exec ruby -r ./config/environment -e 'puts DemoJob.set(queue: :urgent).perform_later("Hello from urgent").job_id'
-    JETWAY_ENV=queues jetway logs --function worker:urgent --follow
+    JETWAY_ENV=queues jetway logs --function worker:default
+    JETWAY_ENV=queues jetway logs --function worker:urgent
 
-Stop following the logs and delete the test environment when finished.
+Delete the test environment when finished.
 
     JETWAY_ENV=queues jetway delete
 
