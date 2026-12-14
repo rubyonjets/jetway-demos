@@ -1,5 +1,8 @@
 worker:
   queues:
+    default:
+      timeout: 30
+      max_concurrency: 2
     urgent:
       memory_size: 1024
       max_concurrency: 2

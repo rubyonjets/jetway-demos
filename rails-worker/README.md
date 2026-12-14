@@ -98,7 +98,7 @@ The worker logs the ID from the body.
 
 To test the worker handler directly, open the worker function's **Test** tab
 and use this event. This invokes the worker with two sample SQS records and
-skips the queue. For an end-to-end batch test, set `worker.batch_size` to
+skips the queue. For an end-to-end batch test, set `worker.queues.default.batch_size` to
 2 in `jetway.yml`, deploy, and send jobs through SQS. Lambda can deliver up
 to two records per invocation.
 
