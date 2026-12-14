@@ -1,0 +1,16 @@
+# Deploy Gin to AWS Lambda
+
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
+
+Deploy a Go JSON API with the included Dockerfile.
+
+    jetway deploy
+
+Open the printed HTTPS URL to see `Hello from Gin on Jetway!`.
+Edit the greeting in `main.go` and run `jetway deploy` again.
+Run `jetway delete` when you’re done.
+
+[Deploy walkthrough](https://jetway.run/deploy/gin)
