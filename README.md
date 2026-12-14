@@ -1,9 +1,9 @@
-<a href="https://jetway.run/">
-  <img src="https://img.boltops.com/tools/jetway/brand/jetway-mark.png"
-       alt="Jetway" width="56">
-</a>
-
 # Jetway demos
+
+<a href="https://jetway.run/">
+  <img src="https://img.boltops.com/tools/jetway/brand/deploy-with-jetway.png"
+       alt="Deploy with Jetway" width="164" height="48">
+</a>
 
 Deploy these apps to AWS Lambda with [Jetway](https://jetway.run/). Start
 Docker, configure your AWS credentials, and
