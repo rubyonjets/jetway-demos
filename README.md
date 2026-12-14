@@ -22,7 +22,6 @@ same AWS profile and region when you're done.
 | Custom Dockerfile | [Sinatra](sinatra-dockerfile/) |
 | SQS workers | [Rails](rails-worker/), [Next.js](nextjs-worker/), [FastAPI](fastapi-worker/), [Django](django-worker/), [Laravel](laravel-worker/) |
 | Rails with PostgreSQL | [Web app and worker](rails-postgres/) |
-| Optional Rails worker helper | [Railtie](rails-worker-railtie/) |
 
 [Deploy walkthroughs](https://jetway.run/deploy/) ·
 [Worker guides](https://jetway.run/docs/workers)
