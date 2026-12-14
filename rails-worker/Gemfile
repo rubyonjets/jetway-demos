@@ -2,5 +2,5 @@ source "https://rubygems.org"
 
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "aws-activejob-sqs", "~> 1.2"
-gem "jetway-jobs", github: "rubyonjets/jetway-jobs"
+gem "jetway-jobs", "~> 0.1.0"
 gem "puma", ">= 5.0"
