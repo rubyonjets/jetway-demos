@@ -4,3 +4,7 @@ worker:
   path: /jetway/jobs
   timeout: 30
   max_concurrency: 2
+
+schedules:
+  demo:
+    expression: "rate(1 minute)"
