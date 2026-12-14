@@ -10,7 +10,10 @@ The private worker Lambda runs the job and logs its ID. The demo has no
 HTTP endpoint for enqueuing jobs.
 
 [The Rails app configuration](config/application.rb) maps the Active Job
-`default` queue to `JETWAY_WORKER_QUEUE_URL`.
+`default` queue to `JETWAY_WORKER_QUEUE_URL`. The
+[Jetway Jobs engine](https://github.com/rubyonjets/jetway-jobs) receives worker events at
+`/jetway/jobs`. The [initializer](config/initializers/jetway_jobs.rb) allows
+`DemoJob` and registers the schedule bindings.
 
 [Rails worker guide](https://jetway.run/docs/workers/rails)
 

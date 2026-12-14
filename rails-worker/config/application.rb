@@ -2,6 +2,7 @@ require "bundler/setup"
 require "rails"
 require "action_controller/railtie"
 require "active_job/railtie"
+require "jetway-jobs"
 
 module RailsWorkerDemo
   class Application < Rails::Application
