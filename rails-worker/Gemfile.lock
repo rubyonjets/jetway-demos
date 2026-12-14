@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/rubyonjets/jetway-jobs.git
-  revision: ebe3e74a114e6eb8a8c5221aebfda3421f4985f4
+  revision: 42eb1a39ee1cec53970d05f630ceda99107cef69
   specs:
     jetway-jobs (0.1.0)
       actionpack (~> 8.1.0)
