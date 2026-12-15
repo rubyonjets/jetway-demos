@@ -1,3 +1,0 @@
-schedules:
-  demo_tick:
-    expression: "rate(1 minute)"

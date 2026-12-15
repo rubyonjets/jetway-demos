@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: nextjs_crud
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - data:/var/lib/postgresql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d nextjs_crud"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+volumes:
+  data:
