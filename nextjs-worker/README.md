@@ -102,6 +102,5 @@ profile, region, and environment.
 
 ## Add jobs to your own app
 
-[Jetway Jobs for Next.js](https://github.com/rubyonjets/jetway-jobs/tree/main/packages/nextjs)
-generates the route, discovers job classes under `app/jobs`, and matches
-schedule names to job filenames.
+Try the [worker demo with Jetway Jobs](../nextjs-worker-jobs/) to run the same
+queued job and schedule with a generated route and job discovery in `app/jobs`.

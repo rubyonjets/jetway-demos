@@ -20,7 +20,7 @@ same AWS profile and region when you're done.
 | --- | --- |
 | Web apps and APIs | [Next.js](nextjs/), [FastAPI](fastapi/), [Rails](rails/), [Django](django/), [Laravel](laravel/), [Sinatra](sinatra/), [Express](express/), [ASP.NET Core](aspnet-core/), [Gin](gin/), [Axum](axum/), [Spring Boot](spring-boot/) |
 | Custom Dockerfile | [Sinatra](sinatra-dockerfile/) |
-| SQS workers | [Rails](rails-worker/), [Next.js](nextjs-worker/), [FastAPI](fastapi-worker/), [Django](django-worker/), [Laravel](laravel-worker/) |
+| SQS workers | [Rails](rails-worker/), [Next.js handwritten worker](nextjs-worker/), [Next.js with Jetway Jobs](nextjs-worker-jobs/), [FastAPI](fastapi-worker/), [Django](django-worker/), [Laravel](laravel-worker/) |
 | Apps with PostgreSQL | [Rails web app and worker](rails-postgres/), [Next.js CRUD](nextjs-crud/) |
 
 [Deploy walkthroughs](https://jetway.run/deploy/) ·

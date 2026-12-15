@@ -1,0 +1,10 @@
+name: nextjs-worker-jobs
+worker:
+  enabled: true
+  queues:
+    default:
+      timeout: 30
+      max_concurrency: 2
+schedules:
+  demo_tick:
+    expression: "rate(1 minute)"
