@@ -6,65 +6,44 @@
 </a>
 
 `DemoJob.perform_later` sends a serialized Active Job to Amazon SQS.
-The private worker Lambda runs the job and logs its ID. The demo has no
-HTTP endpoint for enqueuing jobs.
+The demo deploys `default` and `urgent` queues, each with a private worker
+Lambda that runs the job and logs its ID.
 
-[The Rails app configuration](config/application.rb) maps the Active Job
-`default` queue to `JETWAY_WORKER_QUEUE_URL`. The
+[The Rails app configuration](config/application.rb) maps Active Job queues
+to the URLs in `JETWAY_WORKER_QUEUE_URLS`. The
 [Jetway Jobs engine](https://github.com/rubyonjets/jetway-jobs) receives worker
 events at `/jetway/jobs` and discovers `DemoJob` in `app/jobs` automatically.
 
 [Rails worker guide](https://jetway.run/docs/workers/rails)
 
-## Deploy and queue a job
+## Deploy the demo
 
 Select your AWS profile and region, start Docker, and run these commands
-from this directory. If `jetway/env/dev.env` already exists, keep its
-settings and add `SECRET_KEY_BASE` if it is missing.
+from this directory. Jetway defaults to `dev`. If the selected dotenv file
+already exists, keep its settings and add `SECRET_KEY_BASE` if it is missing.
 
-    export JETWAY_ENV=dev
+    env_file="jetway/env/${JETWAY_ENV:-dev}.env"
     install -d -m 700 jetway/env
     (
       umask 077
       set -C
-      ruby -rsecurerandom -e 'puts "SECRET_KEY_BASE=#{SecureRandom.hex(64)}"' > jetway/env/dev.env
+      ruby -rsecurerandom -e 'puts "SECRET_KEY_BASE=#{SecureRandom.hex(64)}"' > "$env_file"
     )
     jetway deploy
 
-Copy `WorkerQueueUrl` from the CloudFormation stack outputs. Set it in your
-shell, then enqueue from Ruby using the same AWS profile and region.
-
-    export JETWAY_WORKER_QUEUE_URL='<WorkerQueueUrl>'
-    bundle install
-    bundle exec ruby -r ./config/environment -e 'puts DemoJob.perform_later("Hello from SQS").job_id'
-
-Look for `Worker completed job <job_id>` in the worker logs.
-
-    jetway logs --function worker --follow
-
 ## Run the multiple-queue demo
 
-The [queues overlay](jetway/queues.yml) adds `urgent` alongside `default`.
-The same `DemoJob` and worker route handle both. Set `SECRET_KEY_BASE` in
-`jetway/env/queues.env` using the same steps as for dev.
-
-    JETWAY_ENV=queues jetway deploy
-    JETWAY_ENV=queues jetway function:list
-
-Copy the JSON value of `WorkerQueueUrls` from the CloudFormation outputs.
-Send the same job to both queues, then look for the matching job ID in each
-worker’s logs.
+Both queues come from [jetway.yml](jetway.yml). Copy the JSON value of
+`WorkerQueueUrls` from your stack’s CloudFormation outputs. Using the same AWS
+profile and region, send a job to each queue and look for each job ID in the
+corresponding worker’s logs.
 
     export JETWAY_WORKER_QUEUE_URLS='<WorkerQueueUrls>'
     bundle install
     bundle exec ruby -r ./config/environment -e 'puts DemoJob.perform_later("Hello from default").job_id'
     bundle exec ruby -r ./config/environment -e 'puts DemoJob.set(queue: :urgent).perform_later("Hello from urgent").job_id'
-    JETWAY_ENV=queues jetway logs --function worker:default
-    JETWAY_ENV=queues jetway logs --function worker:urgent
-
-Delete the test environment when finished.
-
-    JETWAY_ENV=queues jetway delete
+    jetway logs --function worker:default
+    jetway logs --function worker:urgent
 
 ## Run a scheduled job
 
@@ -73,7 +52,7 @@ The same deployment used above runs `DemoJob` for both regular queue messages
 and scheduled events. The scheduled job logs `Worker completed job` with an
 ISO 8601 timestamp as its argument.
 
-    jetway logs --function worker --follow
+    jetway logs --function worker:default --follow
 
 To turn off the schedule, remove the `schedules` block and redeploy.
 
