@@ -39,10 +39,14 @@ stop following the logs and delete the test stack using the same shell.
 
     jetway delete
 
-## Package preview
+## Use Jetway Jobs in your own app
 
-The demo includes the packed
-[Jetway Jobs preview](https://github.com/rubyonjets/jetway-jobs/tree/5881dff3446415127eedcece0a5e0addb4dfad88/packages/nextjs)
-in `vendor/jetway-jobs-0.1.1.tgz`. Both `npm ci` and Jetway install it
-from this checkout. `next dev` and `next build` discover classes in
-`app/jobs` and generate the ignored worker route.
+Install [Jetway Jobs from npm](https://www.npmjs.com/package/jetway-jobs).
+
+    npm install jetway-jobs
+
+Wrap your Next.js configuration with `withJetwayJobs` as shown in
+[next.config.mjs](next.config.mjs). Both `next dev` and `next build` discover
+jobs in `app/jobs` and generate the worker route. See the
+[Next.js package guide](https://github.com/rubyonjets/jetway-jobs/tree/main/packages/nextjs)
+for setup and local testing.
