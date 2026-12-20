@@ -5,6 +5,9 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
+The Procfile starts Rails with `RAILS_ENV=production` and `RACK_ENV=production`.
+Use `JETWAY_ENV=dev` or `JETWAY_ENV=prod` to choose the deployment.
+
 Deploy a Rails web app and SQS worker to AWS Lambda using the same image.
 The web app creates a pending run in PostgreSQL. The worker updates it when
 it reads the job from SQS.
@@ -41,7 +44,7 @@ with the AWS profile and region you selected.
       set -a
       . ./jetway/env/dev.env
       set +a
-      RAILS_ENV=production bin/rails db:migrate
+      RAILS_ENV=production RACK_ENV=production bin/rails db:migrate
     )
     JETWAY_ENV=dev jetway info
     JETWAY_ENV=dev jetway deploy

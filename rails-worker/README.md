@@ -5,6 +5,9 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
+The Procfile starts Rails with `RAILS_ENV=production` and `RACK_ENV=production`.
+Use `JETWAY_ENV=dev` or `JETWAY_ENV=prod` to choose the deployment.
+
 `DemoJob.perform_later` sends a serialized Active Job to Amazon SQS.
 The demo deploys `default` and `urgent` queues, each with a private worker
 Lambda that runs the job and logs its ID.

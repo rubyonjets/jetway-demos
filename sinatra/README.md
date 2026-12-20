@@ -5,6 +5,9 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
+Sinatra runs with `APP_ENV=production` and `RACK_ENV=production` on AWS.
+Use `JETWAY_ENV=dev` or `JETWAY_ENV=prod` to choose the deployment.
+
 Deploy a small Sinatra app to AWS Lambda. Jetway builds the Rack app from
 source with Buildpacks.
 See [Sinatra with a custom Dockerfile](../sinatra-dockerfile/) for the

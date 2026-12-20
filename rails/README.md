@@ -5,6 +5,9 @@
        alt="Deploy with Jetway" width="164" height="48">
 </a>
 
+The Procfile starts Rails with `RAILS_ENV=production` and `RACK_ENV=production`.
+Use `JETWAY_ENV=dev` or `JETWAY_ENV=prod` to choose the deployment.
+
 Deploy a stateless Rails app with one HTTP endpoint.
 
     jetway deploy
