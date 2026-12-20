@@ -42,7 +42,7 @@ stop following the logs and delete the test stack using the same shell.
 ## Package preview
 
 The demo includes the packed
-[Jetway Jobs preview](https://github.com/rubyonjets/jetway-jobs/tree/3922e8319ed50e282d82a665b2b0bcab111e5bef/packages/nextjs)
-in `vendor/jetway-jobs-0.1.0.tgz`. Both `npm ci` and Jetway install it
+[Jetway Jobs preview](https://github.com/rubyonjets/jetway-jobs/tree/5881dff3446415127eedcece0a5e0addb4dfad88/packages/nextjs)
+in `vendor/jetway-jobs-0.1.1.tgz`. Both `npm ci` and Jetway install it
 from this checkout. `next dev` and `next build` discover classes in
 `app/jobs` and generate the ignored worker route.
