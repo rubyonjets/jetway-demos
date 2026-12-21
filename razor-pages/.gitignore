@@ -1,0 +1,5 @@
+/bin/
+/obj/
+/.jetway/
+/jetway/env/
+.env

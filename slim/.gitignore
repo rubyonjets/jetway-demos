@@ -1,0 +1,4 @@
+/vendor/
+/.jetway/
+/jetway/env/
+.env
